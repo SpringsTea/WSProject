@@ -9,7 +9,8 @@ const triggers = [
 	"SOUL",
 	"STANDBY",
 	"TREASURE",
-	"FOCUS"
+	"FOCUS",
+	'RECOVERY'
 ];
 
 export default triggers;
