@@ -24,6 +24,7 @@ if( config.AUTH === true ){
 
 console.log('connecting to mongoose...')
 mongoose.connect(`mongodb://127.0.0.1:27017/wsdata?authSource=admin`, mongooseOptions);
+//mongoose.connect(`mongodb://157.245.11.116:27017/wsdata?authSource=admin`, mongooseOptions);
 console.log('connected');
 
 let WSS_SERIES = readdirSync(SET_PATH).filter(f => statSync(join(SET_PATH, f)).isFile())
@@ -45,6 +46,19 @@ WSS_SERIES.forEach( async(FILE) => {
       remotecard.power = isNaN(sourcecard.power) ? '0' : sourcecard.power;
       remotecard.level = isNaN(sourcecard.level) ? '0' : sourcecard.level;
       remotecard.cost = isNaN(sourcecard.cost) ? '0' : sourcecard.cost;
+      remotecard.colour = sourcecard.color;
+      remotecard.cardtype = ((type) => {
+        switch(type){
+          case 'Character':
+            return 'CH';
+          case 'Event':
+            return 'EV';
+          case 'Climax':
+            return 'CX';
+          default:
+            return 'ERR';
+        }
+      })(sourcecard.type)
       remotecard.locale['EN'] = {
         name: sourcecard.name,
         ability: sourcecard.ability,
