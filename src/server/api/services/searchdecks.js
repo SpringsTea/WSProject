@@ -49,7 +49,8 @@ module.exports = async ({query:params, user}, response, next) => {
                 totalDocs: 'totalDecks',
                 page: 'page',
                 totalPages: 'totalPages'
-            }
+            },
+            useCustomCountFn: () => Deck.countDocuments(query).exec()
         }
 
         if( params.invalid === undefined ){//valid decks only be default
@@ -142,19 +143,23 @@ module.exports = async ({query:params, user}, response, next) => {
             }
         }    
 
-        await Deck.paginate(query, options, (err, result) => {
-            if (err) throw "Pagination Error"
+        const result = await Deck.paginate(query, options);
+        let decks = result.decks;
 
-            let decks = Object.assign([],result.decks);
-            decks.forEach(function(deck, i){
-                if(user && deck.favoriteusers.includes(user._id)){
-                    deck.myfavorite = true;
-                }
-                deck.favoriteusers = undefined;//Dont ever want to give this to the user
-            })                
+        decks.forEach(function(deck) {
+            if(user && deck.favoriteusers.includes(user._id)) {
+                deck.myfavorite = true;
+            }
 
-            response.status(200).json({...result, decks: decks, pagelimit:limit})
-        })
+            deck.favoriteusers = undefined; // Don't ever want to give this to the user
+        });
+
+        response.status(200).json({
+            ...result,
+            decks: decks,
+            pagelimit: limit
+        });
+        
     } catch (error) {
         console.log(error);
         response.status(500).json({
