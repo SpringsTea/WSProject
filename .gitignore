@@ -15,6 +15,7 @@ package-lock\.json
 pnpm-lock.yaml
 
 src/server/config/keys
+src/server/config/secrets/*.js
 
 scripts/Cards/
 scripts/SetData/
