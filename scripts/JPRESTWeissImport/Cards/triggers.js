@@ -16,7 +16,8 @@ const triggers = {
   SOUL: 'SOUL',
   STANDBY: 'STANDBY',
   TREASURE: 'TREASURE',
-  BAR: 'TREASURE'
+  BAR: 'TREASURE',
+  RECOVERY: 'RECOVERY'
 };
 
 module.exports = {
